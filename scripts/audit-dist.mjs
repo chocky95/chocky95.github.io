@@ -528,6 +528,10 @@ async function checkInventory(expected, forbidden) {
     'legal/garage-master-tcg-privacy.html',
     'legal/garage-master-tcg-terms.html',
     'legal/garage-master-tcg-delete-account.html',
+    // Multiscore (20/12/2026) : declaree dans la console Google Cloud (ecran
+    // d'accord OAuth du projet multiscore-soiree). Sans elle, l'acces a Google
+    // Drive de la sauvegarde automatique retombe en mode test.
+    'legal/multiscore-privacy.html',
   ]) {
     if (!existsSync(path.join(DIST, declared))) {
       fail(`dist/${declared} manquant — URL declaree dans Google Play Console / App Store Connect.`);

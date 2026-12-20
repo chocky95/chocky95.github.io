@@ -1,0 +1,527 @@
+<!doctype html>
+<!--
+  ==========================================================================
+  URL DÉCLARÉE DANS LA CONSOLE GOOGLE CLOUD — NE PAS SUPPRIMER NI RENOMMER.
+
+  https://chocky.dev/legal/multiscore-privacy.html
+  Champ « Lien vers les règles de confidentialité de l'application » de
+  l'écran d'accord OAuth (Google Auth Platform › Branding) du projet
+  `multiscore-soiree`, pour com.chocky.multiscore. Google exige cette adresse
+  pour laisser l'application en production ; sans elle, l'accès à Google Drive
+  de la sauvegarde automatique retombe en mode test (accord perdu tous les
+  7 jours).
+
+  Les ancres #fr et #en permettent d'ouvrir la bonne langue.
+
+  scripts/audit-dist.mjs exige la présence de ce fichier dans dist/.
+
+  CONTRAINTES : fichier PLAT (.html), ZÉRO balise script, CSS inliné.
+  Même charte que molkky-score-privacy.html, scanfree-privacy.html,
+  papayoo-privacy.html et mojogo-privacy.html.
+  ==========================================================================
+-->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Politique de confidentialité — Multiscore</title>
+<meta name="description" content="Politique de confidentialité de l'application Multiscore (Chocky Dev) : joueurs et parties stockés sur l'appareil, aucun compte, aucune publicité, sauvegarde facultative dans votre Google Drive limitée au dossier créé par l'application, vos droits.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+  :root {
+    --ink-900: #070a0d;
+    --text-100: #f2f5f7;
+    --text-300: #c2ccd4;
+    --text-500: #8b98a3;
+    --glass-bg: rgb(255 255 255 / 4%);
+    --glass-border: rgb(255 255 255 / 9%);
+    --accent: #d4c4a8;
+    --warn: #e0a458;
+    --radius: 14px;
+    --measure: 68ch;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--ink-900);
+    color: var(--text-300);
+    font-family: system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: clamp(1rem, 0.96rem + 0.2vw, 1.06rem);
+    line-height: 1.65;
+  }
+  .wrap { max-width: var(--measure); margin: 0 auto; padding: 2.5rem 1.25rem 5rem; }
+  header.top { border-bottom: 1px solid var(--glass-border); padding-bottom: 1.5rem; margin-bottom: 2rem; }
+  .eyebrow { color: var(--accent); font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; margin: 0 0 0.5rem; }
+  h1 { color: var(--text-100); font-size: clamp(1.6rem, 1.4rem + 1vw, 2.2rem); line-height: 1.15; margin: 0 0 0.75rem; }
+  h2 {
+    color: var(--text-100); font-size: clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem);
+    line-height: 1.2; margin: 3rem 0 0.75rem; padding-top: 1.5rem;
+    border-top: 1px solid var(--glass-border);
+  }
+  h3 { color: var(--text-100); font-size: 1.05rem; margin: 2rem 0 0.5rem; }
+  p, ul, ol { margin: 0 0 1rem; }
+  ul, ol { padding-left: 1.25rem; }
+  li { margin-bottom: 0.4rem; }
+  a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+  a:hover { color: var(--text-100); }
+  strong { color: var(--text-100); font-weight: 600; }
+  code { font-size: 0.9em; color: var(--text-100); background: var(--glass-bg); padding: 0.1em 0.35em; border-radius: 4px; }
+  .meta { color: var(--text-500); font-size: 0.9rem; margin: 0; }
+  nav.toc { background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: var(--radius); padding: 1rem 1.25rem; margin-bottom: 2.5rem; }
+  nav.toc p { color: var(--text-500); font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; margin: 0 0 0.5rem; }
+  nav.toc ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; }
+  .callout { background: var(--glass-bg); border: 1px solid var(--glass-border); border-left: 3px solid var(--accent); border-radius: var(--radius); padding: 1rem 1.25rem; margin: 0 0 1.5rem; }
+  .callout :last-child { margin-bottom: 0; }
+  .scroll { overflow-x: auto; margin: 0 0 1rem; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+  th, td { text-align: left; vertical-align: top; padding: 0.55rem 0.7rem; border-bottom: 1px solid var(--glass-border); }
+  th { color: var(--text-100); font-weight: 600; background: var(--glass-bg); }
+  footer.bottom { border-top: 1px solid var(--glass-border); margin-top: 4rem; padding-top: 1.5rem; color: var(--text-500); font-size: 0.9rem; }
+  :target { scroll-margin-top: 1rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow">Multiscore — Chocky Dev</p>
+  <h1>Politique de confidentialité</h1>
+  <p class="meta">Dernière mise à jour : 20 décembre 2026</p>
+</header>
+
+<nav class="toc">
+  <p>Langues / Languages</p>
+  <ul>
+    <li><a href="#fr">Français</a></li>
+    <li><a href="#en">English</a></li>
+  </ul>
+</nav>
+
+<!-- =================================================================== -->
+<!-- FRANÇAIS                                                            -->
+<!-- =================================================================== -->
+<section id="fr" lang="fr">
+
+<h2>Français</h2>
+
+<p>Cette politique décrit les données personnelles traitées par l'application Android
+<strong>Multiscore</strong> (<code>com.chocky.multiscore</code>), un compteur de points
+pour les soirées jeux édité par <strong>Chocky Dev</strong>, et les droits dont vous
+disposez.</p>
+
+<div class="callout">
+  <p><strong>Responsable du traitement :</strong> Chocky Dev &mdash;
+  <a href="mailto:djchocky@gmail.com">djchocky@gmail.com</a></p>
+  <p><strong>Vos parties restent sur votre téléphone.</strong> Multiscore n'a ni
+  compte, ni publicité, ni mesure d'audience. Joueurs, photos, parties, statistiques
+  et ludothèque sont enregistrés sur l'appareil. Rien ne part sur Internet sauf si
+  vous utilisez l'une des fonctions facultatives décrites aux §3 et §4 : la
+  <strong>sauvegarde automatique dans votre Google Drive</strong> et les
+  <strong>pages partagées par lien</strong>.</p>
+</div>
+
+<h3>1. Aucun compte</h3>
+
+<p>Multiscore ne demande ni inscription, ni connexion, ni adresse e-mail. Chocky Dev
+ne crée et ne conserve aucun identifiant personnel. Un compte Google n'intervient que
+si vous activez la sauvegarde automatique dans Google Drive (§3).</p>
+
+<h3>2. Vos joueurs, parties et ludothèque</h3>
+
+<p>Les noms des joueurs, leur photo facultative, les parties et leurs scores, les
+statistiques, les jeux de votre ludothèque, les prêts et les photos de soirée sont
+enregistrés dans l'<strong>espace de stockage privé de l'application</strong>,
+inaccessible aux autres applications. Ils y restent tant que vous ne les supprimez
+pas et disparaissent avec l'application si vous la désinstallez.</p>
+
+<p>Un récapitulatif de partie, une liste de jeux ou un fichier de sauvegarde n'est
+partagé que sur votre action explicite, vers l'application ou l'emplacement que vous
+choisissez.</p>
+
+<h3>3. Sauvegardes et Google Drive</h3>
+
+<p>Multiscore peut rassembler toutes vos données dans un <strong>fichier de
+sauvegarde chiffré</strong> (<code>.msbak</code>), que seule l'application sait
+relire.</p>
+
+<ul>
+  <li><strong>Sauvegarde manuelle :</strong> vous envoyez ou enregistrez le fichier
+  vous-même, où vous voulez.</li>
+  <li><strong>Sauvegarde automatique dans un dossier du téléphone :</strong> le
+  fichier est écrit chaque semaine dans le dossier que vous avez choisi. Rien ne
+  quitte l'appareil.</li>
+  <li><strong>Sauvegarde automatique dans Google Drive :</strong> facultative, elle
+  ne démarre que si vous vous connectez à Google depuis l'écran de sauvegarde.</li>
+</ul>
+
+<p>Pour Google Drive, l'application demande un seul accès, le plus étroit :
+<code>https://www.googleapis.com/auth/drive.file</code>. Concrètement :</p>
+
+<ul>
+  <li>elle ne voit et ne modifie que <strong>le dossier et les fichiers qu'elle a
+  créés elle-même</strong>. Elle ne peut ni lister, ni lire, ni modifier le reste de
+  votre Drive ;</li>
+  <li>elle y dépose le fichier de sauvegarde au jour et à l'heure que vous avez
+  réglés, et efface ses propres sauvegardes automatiques plus anciennes que la durée
+  de conservation que vous avez choisie ;</li>
+  <li>elle lit l'<strong>adresse e-mail du compte Google choisi</strong> pour
+  l'afficher dans l'écran de réglage. Cette adresse reste sur l'appareil ;</li>
+  <li>le fichier va <strong>directement du téléphone à votre Google Drive</strong>.
+  Il ne passe par aucun serveur de Chocky Dev, qui n'a accès ni au fichier, ni à
+  votre compte, ni au jeton d'accès.</li>
+</ul>
+
+<p>L'utilisation par Multiscore des informations reçues des API Google respecte les
+<a href="https://developers.google.com/terms/api-services-user-data-policy" rel="noopener">Règles
+relatives aux données utilisateur des services d'API Google</a>, y compris les
+exigences d'utilisation limitée : ces données ne servent qu'à la sauvegarde que vous
+avez demandée, ne sont transmises à personne et ne servent ni à la publicité, ni à
+l'entraînement de modèles d'intelligence artificielle.</p>
+
+<p>Pour arrêter : désactivez la sauvegarde dans l'application, ou retirez l'accès de
+Multiscore dans votre compte Google
+(<a href="https://myaccount.google.com/connections" rel="noopener">myaccount.google.com/connections</a>).
+Les fichiers déjà envoyés restent dans votre Drive jusqu'à ce que vous les
+supprimiez.</p>
+
+<h3>4. Pages partagées par lien</h3>
+
+<p>Trois fonctions facultatives publient des données sur un serveur <strong>Google
+Firebase (Cloud Firestore)</strong> hébergé dans l'Union européenne, pour les afficher
+sur les pages web <code>multiscore-soiree.web.app</code> :</p>
+
+<ul>
+  <li><strong>« Chacun sur son téléphone »</strong> (Qwixx, Yams) : les pseudos des
+  joueurs et les cases qu'ils cochent ;</li>
+  <li><strong>Classement en direct :</strong> le nom du jeu, les pseudos et les
+  scores de la partie ;</li>
+  <li><strong>Invitation à une soirée :</strong> le titre, le lieu, le message, les
+  dates et les jeux proposés, puis les réponses des invités (prénom, disponibilités,
+  votes, ce qu'ils apportent).</li>
+</ul>
+
+<p>Ces pages n'ont pas de compte : <strong>toute personne disposant du lien ou du QR
+code peut les lire</strong>. Utilisez des prénoms ou des pseudonymes et n'y mettez
+rien de privé. Les photos des joueurs ne sont jamais publiées. Ces données ne sont
+pas effacées automatiquement ; écrivez à l'adresse ci-dessus pour en demander la
+suppression.</p>
+
+<h3>5. Appareil photo, microphone et notifications</h3>
+
+<ul>
+  <li><strong>Appareil photo et photos :</strong> demandés uniquement si vous ajoutez
+  une photo à un joueur ou à une soirée. L'image est enregistrée sur l'appareil,
+  jamais transmise.</li>
+  <li><strong>Microphone :</strong> demandé uniquement si vous dictez les scores
+  d'une manche. La reconnaissance est assurée par le service de reconnaissance
+  vocale de votre téléphone, selon ses propres règles ; Multiscore ne garde aucun
+  enregistrement sonore.</li>
+  <li><strong>Notifications :</strong> rappels de prêt d'un jeu et résultat de la
+  sauvegarde automatique, si vous les activez. Elles sont produites sur l'appareil.</li>
+  <li>Multiscore n'accède ni à vos contacts, ni à votre position.</li>
+</ul>
+
+<h3>6. Données traitées</h3>
+
+<div class="scroll">
+<table>
+  <thead>
+    <tr><th>Donnée</th><th>Finalité</th><th>Base légale</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Joueurs (nom, photo facultative), parties, scores, statistiques, ludothèque, prêts, photos de soirée</td>
+      <td>Fonctionnement de l'application, <em>sur l'appareil uniquement</em></td>
+      <td>Exécution du service</td>
+    </tr>
+    <tr>
+      <td>Préférences : thème, sons, réglages de sauvegarde</td>
+      <td>Mémoriser vos réglages, sur l'appareil</td>
+      <td>Exécution du service</td>
+    </tr>
+    <tr>
+      <td>Google Drive : fichier de sauvegarde chiffré, adresse e-mail du compte choisi</td>
+      <td>Sauvegarde automatique dans votre propre Drive</td>
+      <td>Exécution du service que vous demandez</td>
+    </tr>
+    <tr>
+      <td>Pages partagées : pseudos, cases et scores, contenu de l'invitation et réponses des invités</td>
+      <td>Afficher la partie ou l'invitation aux personnes à qui vous envoyez le lien</td>
+      <td>Exécution du service que vous demandez</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<p>Multiscore n'intègre <strong>ni publicité, ni mesure d'audience, ni outil de
+rapport de plantage</strong> : Chocky Dev ne sait pas comment vous utilisez
+l'application.</p>
+
+<h3>7. Destinataires</h3>
+
+<p>Chocky Dev ne reçoit aucune donnée directement. Les seuls services tiers sollicités
+sont des services <strong>Google</strong>, et seulement si vous utilisez la fonction
+correspondante :</p>
+
+<ul>
+  <li><strong>Google Drive</strong> — sauvegarde automatique, dans votre propre
+  compte ;</li>
+  <li><strong>Cloud Firestore</strong> et <strong>Firebase Hosting</strong> — pages
+  partagées par lien ;</li>
+  <li>le <strong>service de reconnaissance vocale</strong> de votre téléphone —
+  dictée des scores.</li>
+</ul>
+
+<p>Google peut traiter ces données en dehors de l'Union européenne, sur la base des
+clauses contractuelles types de la Commission européenne. Détails :
+<a href="https://policies.google.com/privacy" rel="noopener">règles de
+confidentialité Google</a>,
+<a href="https://firebase.google.com/support/privacy" rel="noopener">confidentialité
+Firebase</a>.</p>
+
+<p>Aucune autre entreprise ne reçoit de données, et aucune donnée n'est vendue.</p>
+
+<h3>8. Sécurité</h3>
+
+<ul>
+  <li>Vos données locales sont conservées dans l'espace privé de l'application,
+  protégé par le système (chiffrement de l'appareil, code de verrouillage).</li>
+  <li>Le fichier de sauvegarde est chiffré et scellé : un fichier modifié est refusé
+  à la restauration.</li>
+  <li>Les pages partagées ne sont accessibles que par un lien long tiré au hasard.</li>
+  <li>Tous les échanges réseau sont <strong>chiffrés en transit</strong> (TLS).</li>
+</ul>
+
+<h3>9. Durée de conservation</h3>
+
+<p>Vos joueurs, parties et réglages restent sur l'appareil jusqu'à ce que vous les
+supprimiez ou que vous désinstalliez Multiscore. Les sauvegardes dans Google Drive
+restent dans votre Drive selon la durée de conservation que vous avez réglée, puis
+tant que vous ne les effacez pas. Les données des pages partagées sont conservées
+jusqu'à leur suppression sur demande.</p>
+
+<h3>10. Vos droits</h3>
+
+<p>Vos données restant sur votre appareil ou dans votre propre Drive, vous en avez le
+contrôle direct. Pour toute question sur cette politique, pour faire supprimer une
+page partagée ou pour exercer vos droits d'accès, de rectification, d'effacement, de
+limitation ou d'opposition, écrivez à
+<a href="mailto:djchocky@gmail.com">djchocky@gmail.com</a>. Réponse sous
+<strong>30 jours</strong>.</p>
+
+<p>Vous pouvez également introduire une réclamation auprès de l'autorité de
+protection des données de votre pays &mdash; en France, la
+<a href="https://www.cnil.fr/" rel="noopener">CNIL</a>.</p>
+
+<h3>11. Enfants</h3>
+
+<p>Multiscore ne s'adresse pas spécifiquement aux enfants et ne collecte sciemment
+aucune donnée les concernant. L'application ne comporte ni publicité ni achat.</p>
+
+<h3>12. Modifications</h3>
+
+<p>Toute évolution de cette politique est publiée sur cette même page, avec mise à
+jour de la date affichée en haut.</p>
+
+</section>
+
+<!-- =================================================================== -->
+<!-- ENGLISH                                                             -->
+<!-- =================================================================== -->
+<section id="en" lang="en">
+
+<h2>English</h2>
+
+<p>This policy describes the personal data processed by the <strong>Multiscore</strong>
+Android application (<code>com.chocky.multiscore</code>), a score keeper for board
+game nights published by <strong>Chocky Dev</strong>, and your rights. The French
+version above is the reference text.</p>
+
+<div class="callout">
+  <p><strong>Data controller:</strong> Chocky Dev &mdash;
+  <a href="mailto:djchocky@gmail.com">djchocky@gmail.com</a></p>
+  <p><strong>Your games stay on your phone.</strong> Multiscore has no account, no
+  advertising and no analytics. Players, photos, games, statistics and game library
+  are stored on the device. Nothing is sent over the Internet unless you use one of
+  the optional features described in §3 and §4: <strong>automatic backup to your
+  Google Drive</strong> and <strong>pages shared by link</strong>.</p>
+</div>
+
+<h3>1. No account</h3>
+
+<p>Multiscore requires no sign-up, no login and no email address. Chocky Dev creates
+and stores no personal identifier. A Google account is involved only if you turn on
+automatic backup to Google Drive (§3).</p>
+
+<h3>2. Your players, games and library</h3>
+
+<p>Player names, their optional photo, games and scores, statistics, the games in
+your library, loans and game-night photos are stored in the <strong>app's private
+storage</strong>, inaccessible to other apps. They stay there until you delete them
+and are removed with the app if you uninstall it.</p>
+
+<p>A game summary, a list of games or a backup file is only shared on your explicit
+action, to the app or location you choose.</p>
+
+<h3>3. Backups and Google Drive</h3>
+
+<p>Multiscore can gather all your data in an <strong>encrypted backup file</strong>
+(<code>.msbak</code>) that only the app can read back.</p>
+
+<ul>
+  <li><strong>Manual backup:</strong> you send or save the file yourself, wherever
+  you want.</li>
+  <li><strong>Automatic backup to a folder on the phone:</strong> the file is written
+  every week to the folder you chose. Nothing leaves the device.</li>
+  <li><strong>Automatic backup to Google Drive:</strong> optional; it only starts if
+  you sign in to Google from the backup screen.</li>
+</ul>
+
+<p>For Google Drive, the app requests a single, narrowest scope:
+<code>https://www.googleapis.com/auth/drive.file</code>. In practice:</p>
+
+<ul>
+  <li>it can only see and change <strong>the folder and files it created
+  itself</strong>. It cannot list, read or modify the rest of your Drive;</li>
+  <li>it uploads the backup file on the day and at the time you set, and deletes its
+  own automatic backups older than the retention period you chose;</li>
+  <li>it reads the <strong>email address of the Google account you picked</strong> to
+  show it on the settings screen. That address stays on the device;</li>
+  <li>the file goes <strong>straight from the phone to your Google Drive</strong>. It
+  passes through no Chocky Dev server; Chocky Dev has access to neither the file, nor
+  your account, nor the access token.</li>
+</ul>
+
+<p>Multiscore's use of information received from Google APIs adheres to the
+<a href="https://developers.google.com/terms/api-services-user-data-policy" rel="noopener">Google
+API Services User Data Policy</a>, including the Limited Use requirements: this data
+is used only for the backup you asked for, is transferred to no one, and is used
+neither for advertising nor to train artificial intelligence models.</p>
+
+<p>To stop: turn off the backup in the app, or remove Multiscore's access in your
+Google account
+(<a href="https://myaccount.google.com/connections" rel="noopener">myaccount.google.com/connections</a>).
+Files already uploaded stay in your Drive until you delete them.</p>
+
+<h3>4. Pages shared by link</h3>
+
+<p>Three optional features publish data to a <strong>Google Firebase (Cloud
+Firestore)</strong> server hosted in the European Union, to display it on the
+<code>multiscore-soiree.web.app</code> web pages:</p>
+
+<ul>
+  <li><strong>"Everyone on their own phone"</strong> (Qwixx, Yahtzee): the players'
+  nicknames and the boxes they tick;</li>
+  <li><strong>Live ranking:</strong> the name of the game, nicknames and scores;</li>
+  <li><strong>Game-night invitation:</strong> the title, place, message, proposed
+  dates and games, then the guests' answers (first name, availability, votes, what
+  they bring).</li>
+</ul>
+
+<p>These pages have no account: <strong>anyone who has the link or QR code can read
+them</strong>. Use first names or nicknames and put nothing private there. Player
+photos are never published. This data is not deleted automatically; email the address
+above to request its deletion.</p>
+
+<h3>5. Camera, microphone and notifications</h3>
+
+<ul>
+  <li><strong>Camera and photos:</strong> requested only if you add a photo to a
+  player or a game night. The image is stored on the device, never transmitted.</li>
+  <li><strong>Microphone:</strong> requested only if you dictate the scores of a
+  round. Recognition is performed by your phone's speech recognition service, under
+  its own rules; Multiscore keeps no audio recording.</li>
+  <li><strong>Notifications:</strong> game-loan reminders and the result of the
+  automatic backup, if you turn them on. They are produced on the device.</li>
+  <li>Multiscore accesses neither your contacts nor your location.</li>
+</ul>
+
+<h3>6. Data processed</h3>
+
+<div class="scroll">
+<table>
+  <thead>
+    <tr><th>Data</th><th>Purpose</th><th>Legal basis</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Players (name, optional photo), games, scores, statistics, library, loans, game-night photos</td><td>App functionality, <em>on the device only</em></td><td>Performance of the service</td></tr>
+    <tr><td>Preferences: theme, sounds, backup settings</td><td>Remember your settings, on the device</td><td>Performance of the service</td></tr>
+    <tr><td>Google Drive: encrypted backup file, email address of the chosen account</td><td>Automatic backup to your own Drive</td><td>Performance of the service you request</td></tr>
+    <tr><td>Shared pages: nicknames, boxes and scores, invitation content and guests' answers</td><td>Display the game or invitation to the people you send the link to</td><td>Performance of the service you request</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>Multiscore embeds <strong>no advertising, no analytics and no crash-reporting
+tool</strong>: Chocky Dev does not know how you use the app.</p>
+
+<h3>7. Recipients</h3>
+
+<p>Chocky Dev receives no data directly. The only third-party services involved are
+<strong>Google</strong> services, and only if you use the matching feature:</p>
+
+<ul>
+  <li><strong>Google Drive</strong> — automatic backup, in your own account;</li>
+  <li><strong>Cloud Firestore</strong> and <strong>Firebase Hosting</strong> — pages
+  shared by link;</li>
+  <li>your phone's <strong>speech recognition service</strong> — score dictation.</li>
+</ul>
+
+<p>Google may process this data outside the European Union under the European
+Commission's standard contractual clauses. Details:
+<a href="https://policies.google.com/privacy" rel="noopener">Google privacy
+policy</a>, <a href="https://firebase.google.com/support/privacy" rel="noopener">Firebase
+privacy</a>.</p>
+
+<p>No other company receives data, and no data is sold.</p>
+
+<h3>8. Security</h3>
+
+<ul>
+  <li>Your local data is kept in the app's private storage, protected by the system
+  (device encryption, passcode).</li>
+  <li>The backup file is encrypted and sealed: a modified file is rejected on
+  restore.</li>
+  <li>Shared pages can only be reached through a long random link.</li>
+  <li>All network exchanges are <strong>encrypted in transit</strong> (TLS).</li>
+</ul>
+
+<h3>9. Retention</h3>
+
+<p>Your players, games and settings remain on the device until you delete them or
+uninstall Multiscore. Google Drive backups stay in your Drive for the retention
+period you set, then until you delete them. Shared-page data is kept until deleted on
+request.</p>
+
+<h3>10. Your rights</h3>
+
+<p>Since your data stays on your device or in your own Drive, you control it
+directly. For any question about this policy, to have a shared page deleted, or to
+exercise your rights of access, rectification, erasure, restriction or objection,
+email <a href="mailto:djchocky@gmail.com">djchocky@gmail.com</a>. Reply within
+<strong>30 days</strong>.</p>
+
+<p>You may also lodge a complaint with your country's data protection authority
+&mdash; in France, the <a href="https://www.cnil.fr/" rel="noopener">CNIL</a>.</p>
+
+<h3>11. Children</h3>
+
+<p>Multiscore is not specifically directed at children and does not knowingly collect
+any data about them. The app contains no advertising and no purchases.</p>
+
+<h3>12. Changes</h3>
+
+<p>Any change to this policy is published on this page, with the date at the top
+updated.</p>
+
+</section>
+
+<footer class="bottom">
+  <p>Chocky Dev &mdash; <a href="mailto:djchocky@gmail.com">djchocky@gmail.com</a>
+  &middot; <a href="https://chocky.dev/">chocky.dev</a></p>
+</footer>
+
+</div>
+</body>
+</html>
