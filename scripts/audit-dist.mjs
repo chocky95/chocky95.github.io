@@ -261,8 +261,13 @@ const FLAT_PAGES = new Set(['/mojogo/beta.html', '/tcg/beta.html']);
  */
 const CATALOG = {
   segments: { fr: 'voitures', en: 'cars', de: 'autos', es: 'coches', it: 'auto' },
-  cars: 1300,
-  makes: 119,
+  cars: 2600,
+  makes: 211,
+  /** Les deux boutiques du jeu, liées depuis chaque page du catalogue. */
+  stores: [
+    'https://apps.apple.com/app/id6828020937',
+    'https://play.google.com/store/apps/details?id=com.chocky.tcg',
+  ],
   /** En dessous, la page de marque est en `noindex` (liste d'un ou deux liens). */
   makeIndexThreshold: 3,
   /** Catégories qui ne doivent jamais atteindre le site. */
@@ -380,7 +385,7 @@ function buildThinMakeUrls() {
  * Ces deux mentions ne sont pas de la présentation. Les licences CC BY et
  * CC BY-SA imposent le crédit là où l'image est affichée, et la page cite une
  * marque qui n'est pas la nôtre : un gabarit modifié qui les ferait
- * disparaître de 6 500 pages doit arrêter le déploiement.
+ * disparaître de 13 000 pages doit arrêter le déploiement.
  */
 async function checkCatalog(noindexUrls) {
   const before = errors.length;
@@ -423,8 +428,19 @@ async function checkCatalog(noindexUrls) {
       if (!html.includes(car.image.license) && car.image.license !== 'Public domain') {
         fail(`${url} : licence « ${car.image.license} » absente du crédit de la photo.`);
       }
+      // Search Console signale toute ImageObject sans `license`, domaine public
+      // compris : le champ attend une page décrivant les droits, pas forcément
+      // un texte de licence.
+      const jsonLd = /<script type="application\/ld\+json">(.*?)<\/script>/s.exec(html);
+      const photo = jsonLd && JSON.parse(jsonLd[1])['@graph'].find((n) => n['@type'] === 'ImageObject');
+      if (!photo?.license) {
+        fail(`${url} : champ « license » absent des données structurées de la photo.`);
+      }
       if (!/<footer class="notice"/.test(html)) {
         fail(`${url} : mention de non-affiliation absente.`);
+      }
+      for (const store of CATALOG.stores) {
+        if (!html.includes(`href="${store}"`)) fail(`${url} : lien vers ${store} absent.`);
       }
       if (noindexUrls.has(url)) fail(`${url} : fiche de voiture en noindex.`);
     }

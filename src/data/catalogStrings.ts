@@ -38,6 +38,14 @@ export interface CatalogStrings {
 
   readonly models: (count: number) => string;
 
+  readonly season: {
+    readonly name: (season: number) => string;
+    /** Suit le nom d'une saison pas encore sortie dans le jeu. */
+    readonly upcoming: string;
+    /** Titre de la grille de l'index ; `label` vient de `seasonLabel`. */
+    readonly newHeading: (label: string) => string;
+  };
+
   readonly car: {
     readonly titleLong: (name: string, years: string) => string;
     readonly titleShort: (name: string) => string;
@@ -54,6 +62,8 @@ export interface CatalogStrings {
       number: number,
       cls: string,
       clsName: string,
+      /** « Saison 2, bientôt disponible » : voir `seasonLabel`. */
+      season: string,
     ) => string;
     readonly otherHeading: (make: string) => string;
     readonly allModels: (make: string) => string;
@@ -136,6 +146,11 @@ export const CATALOG_STRINGS: Readonly<Record<CatalogLocale, CatalogStrings>> = 
       listHeading: (make) => `Tous les modèles ${make}`,
     },
     models: (count) => (count > 1 ? `${count} modèles` : '1 modèle'),
+    season: {
+      name: (season) => `Saison ${season}`,
+      upcoming: 'bientôt disponible',
+      newHeading: (label) => `Nouvelles voitures : ${label}`,
+    },
     car: {
       titleLong: (name, years) => `${name} (${years}) : fiche technique et histoire`,
       titleShort: (name) => `${name} : fiche technique`,
@@ -146,8 +161,8 @@ export const CATALOG_STRINGS: Readonly<Record<CatalogLocale, CatalogStrings>> = 
       rarityHeading: 'Rareté',
       funFactHeading: 'Le saviez-vous ?',
       gameHeading: 'Dans Garage Master TCG',
-      gameText: (name, total, number, cls, clsName) =>
-        `${name} fait partie des ${total} voitures à collectionner de Garage Master TCG, le jeu de cartes automobile gratuit sur Android et iPhone. C'est la carte n° ${number} de la collection, en classe ${cls} (${clsName}).`,
+      gameText: (name, total, number, cls, clsName, season) =>
+        `${name} fait partie des ${total} voitures à collectionner de Garage Master TCG, le jeu de cartes automobile gratuit sur Android et iPhone. C'est la carte n° ${number} de la collection (${season}), en classe ${cls} (${clsName}).`,
       otherHeading: (make) => `Autres modèles ${make}`,
       allModels: (make) => `Tous les modèles ${make}`,
       rivalsHeading: 'Voitures comparables de la même époque',
@@ -228,6 +243,11 @@ export const CATALOG_STRINGS: Readonly<Record<CatalogLocale, CatalogStrings>> = 
       listHeading: (make) => `All ${make} models`,
     },
     models: (count) => (count > 1 ? `${count} models` : '1 model'),
+    season: {
+      name: (season) => `Season ${season}`,
+      upcoming: 'coming soon',
+      newHeading: (label) => `New cars: ${label}`,
+    },
     car: {
       titleLong: (name, years) => `${name} (${years}): specs and history`,
       titleShort: (name) => `${name}: specs`,
@@ -238,8 +258,8 @@ export const CATALOG_STRINGS: Readonly<Record<CatalogLocale, CatalogStrings>> = 
       rarityHeading: 'Rarity',
       funFactHeading: 'Did you know?',
       gameHeading: 'In Garage Master TCG',
-      gameText: (name, total, number, cls, clsName) =>
-        `${name} is one of the ${total} collectible cars in Garage Master TCG, the free car trading card game for Android and iPhone. It is card no. ${number} in the collection, in class ${cls} (${clsName}).`,
+      gameText: (name, total, number, cls, clsName, season) =>
+        `${name} is one of the ${total} collectible cars in Garage Master TCG, the free car trading card game for Android and iPhone. It is card no. ${number} in the collection (${season}), in class ${cls} (${clsName}).`,
       otherHeading: (make) => `Other ${make} models`,
       allModels: (make) => `All ${make} models`,
       rivalsHeading: 'Comparable cars of the same era',
@@ -325,6 +345,11 @@ export const CATALOG_STRINGS: Readonly<Record<CatalogLocale, CatalogStrings>> = 
       listHeading: (make) => `Alle ${make}-Modelle`,
     },
     models: (count) => (count > 1 ? `${count} Modelle` : '1 Modell'),
+    season: {
+      name: (season) => `Saison ${season}`,
+      upcoming: 'demnächst verfügbar',
+      newHeading: (label) => `Neue Autos: ${label}`,
+    },
     car: {
       titleLong: (name, years) => `${name} (${years}): Technische Daten, Geschichte`,
       titleShort: (name) => `${name}: Technische Daten`,
@@ -335,8 +360,8 @@ export const CATALOG_STRINGS: Readonly<Record<CatalogLocale, CatalogStrings>> = 
       rarityHeading: 'Seltenheit',
       funFactHeading: 'Schon gewusst?',
       gameHeading: 'In Garage Master TCG',
-      gameText: (name, total, number, cls, clsName) =>
-        `${name} gehört zu den ${total} Sammelautos in Garage Master TCG, dem kostenlosen Auto-Sammelkartenspiel für Android und iPhone. In der Sammlung trägt die Karte die Nr. ${number} und gehört zur Klasse ${cls} (${clsName}).`,
+      gameText: (name, total, number, cls, clsName, season) =>
+        `${name} gehört zu den ${total} Sammelautos in Garage Master TCG, dem kostenlosen Auto-Sammelkartenspiel für Android und iPhone. In der Sammlung trägt die Karte die Nr. ${number} (${season}) und gehört zur Klasse ${cls} (${clsName}).`,
       otherHeading: (make) => `Weitere ${make}-Modelle`,
       allModels: (make) => `Alle ${make}-Modelle`,
       rivalsHeading: 'Vergleichbare Autos derselben Zeit',
@@ -417,6 +442,11 @@ export const CATALOG_STRINGS: Readonly<Record<CatalogLocale, CatalogStrings>> = 
       listHeading: (make) => `Todos los modelos de ${make}`,
     },
     models: (count) => (count > 1 ? `${count} modelos` : '1 modelo'),
+    season: {
+      name: (season) => `Temporada ${season}`,
+      upcoming: 'próximamente',
+      newHeading: (label) => `Coches nuevos: ${label}`,
+    },
     car: {
       titleLong: (name, years) => `${name} (${years}): ficha técnica e historia`,
       titleShort: (name) => `${name}: ficha técnica`,
@@ -427,8 +457,8 @@ export const CATALOG_STRINGS: Readonly<Record<CatalogLocale, CatalogStrings>> = 
       rarityHeading: 'Rareza',
       funFactHeading: '¿Sabías que…?',
       gameHeading: 'En Garage Master TCG',
-      gameText: (name, total, number, cls, clsName) =>
-        `${name} es uno de los ${total} coches coleccionables de Garage Master TCG, el juego gratuito de cartas coleccionables de coches para Android y iPhone. Es la carta n.º ${number} de la colección, de clase ${cls} (${clsName}).`,
+      gameText: (name, total, number, cls, clsName, season) =>
+        `${name} es uno de los ${total} coches coleccionables de Garage Master TCG, el juego gratuito de cartas coleccionables de coches para Android y iPhone. Es la carta n.º ${number} de la colección (${season}), de clase ${cls} (${clsName}).`,
       otherHeading: (make) => `Otros modelos de ${make}`,
       allModels: (make) => `Todos los modelos de ${make}`,
       rivalsHeading: 'Coches comparables de la misma época',
@@ -509,6 +539,11 @@ export const CATALOG_STRINGS: Readonly<Record<CatalogLocale, CatalogStrings>> = 
       listHeading: (make) => `Tutti i modelli ${make}`,
     },
     models: (count) => (count > 1 ? `${count} modelli` : '1 modello'),
+    season: {
+      name: (season) => `Stagione ${season}`,
+      upcoming: 'prossimamente',
+      newHeading: (label) => `Nuove auto: ${label}`,
+    },
     car: {
       titleLong: (name, years) => `${name} (${years}): scheda tecnica e storia`,
       titleShort: (name) => `${name}: scheda tecnica`,
@@ -519,8 +554,8 @@ export const CATALOG_STRINGS: Readonly<Record<CatalogLocale, CatalogStrings>> = 
       rarityHeading: 'Rarità',
       funFactHeading: 'Lo sapevi?',
       gameHeading: 'In Garage Master TCG',
-      gameText: (name, total, number, cls, clsName) =>
-        `${name} è una delle ${total} auto da collezione di Garage Master TCG, il gioco gratuito di carte collezionabili sulle auto per Android e iPhone. È la carta n. ${number} della collezione, in classe ${cls} (${clsName}).`,
+      gameText: (name, total, number, cls, clsName, season) =>
+        `${name} è una delle ${total} auto da collezione di Garage Master TCG, il gioco gratuito di carte collezionabili sulle auto per Android e iPhone. È la carta n. ${number} della collezione (${season}), in classe ${cls} (${clsName}).`,
       otherHeading: (make) => `Altri modelli ${make}`,
       allModels: (make) => `Tutti i modelli ${make}`,
       rivalsHeading: 'Auto paragonabili della stessa epoca',

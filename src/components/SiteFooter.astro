@@ -27,6 +27,7 @@
  * sont gérées hors du site, et les activer produirait 144 liens vers un 404 —
  * `audit-dist.mjs` refuserait le build, ce qui est le comportement correct.
  */
+import AppName from '~/components/AppName.astro';
 import { appsForLocale } from '~/data/apps';
 import { catalogIndexPath, isCatalogLocale } from '~/data/catalog';
 import { CATALOG_STRINGS } from '~/data/catalogStrings';
@@ -64,9 +65,9 @@ const catalog = isCatalogLocale(locale)
           apps.map((app) => (
             <li>
               {path === `apps/${app.slug}` ? (
-                <span aria-current="page">{app.name}</span>
+                <span aria-current="page"><AppName slug={app.slug} name={app.name} size={20} /></span>
               ) : (
-                <a href={href(locale, `apps/${app.slug}`)}>{app.name}</a>
+                <a href={href(locale, `apps/${app.slug}`)}><AppName slug={app.slug} name={app.name} size={20} /></a>
               )}
             </li>
           ))

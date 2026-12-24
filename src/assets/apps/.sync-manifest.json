@@ -263,5 +263,10 @@
     "from": "scangratuit/store_assets/screenshots/KO/T_03_KO_parametres.png",
     "stamp": "39713:1785913040205",
     "spec": "webp w=540 q=78"
+  },
+  "garage-master-tcg/icon-512.png": {
+    "from": "tcg/apps/mobile/branding/logo-play-512.png",
+    "stamp": "367208:1792590753775",
+    "spec": "png 512 palette"
   }
 }

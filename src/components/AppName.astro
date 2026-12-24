@@ -1,0 +1,50 @@
+---
+import { Image } from 'astro:assets';
+
+import { appIcon } from '~/data/appAssets';
+
+/**
+ * Le nom d'une application, précédé de son logo.
+ *
+ * L'`alt` est vide : le nom est écrit juste à côté, et le répéter ferait lire
+ * deux fois la même chose aux lecteurs d'écran.
+ */
+interface Props {
+  slug: string;
+  /** Le texte affiché : le nom, ou un titre qui le contient. */
+  name: string;
+  /** Côté du logo, en pixels. */
+  size?: number;
+}
+
+const { slug, name, size = 24 } = Astro.props;
+const icon = appIcon(slug);
+---
+
+<span class="app-name"
+  >{
+    icon && (
+      <Image
+        src={icon}
+        alt=""
+        width={size * 2}
+        height={size * 2}
+        layout="none"
+        class="app-name__icon"
+        style={`width:${size}px;height:${size}px`}
+      />
+    )
+  }<span>{name}</span></span
+>
+
+<style>
+  .app-name {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+  }
+  .app-name__icon {
+    flex: none;
+    border-radius: 22%;
+  }
+</style>

@@ -4,6 +4,7 @@ import { Image } from 'astro:assets';
 import { render } from 'astro:content';
 
 import JsonLd from '~/components/seo/JsonLd.astro';
+import AppName from '~/components/AppName.astro';
 import BaseLayout from '~/layouts/BaseLayout.astro';
 import { APPS, appHasLocale, type AppFacts } from '~/data/apps';
 import { appDiagrams, appHeroImage, appIcon, appScreenshots } from '~/data/appAssets';
@@ -433,7 +434,7 @@ const languageFallback = appHasLocale(app.slug, locale)
             <ul role="list">
               {siblings.map((other) => (
                 <li>
-                  <a href={href(locale, `apps/${other.slug}`)}>{other.name}</a>
+                  <a href={href(locale, `apps/${other.slug}`)}><AppName slug={other.slug} name={other.name} /></a>
                 </li>
               ))}
             </ul>

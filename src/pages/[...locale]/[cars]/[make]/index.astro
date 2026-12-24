@@ -2,6 +2,7 @@
 import type { GetStaticPaths } from 'astro';
 
 import CarGrid from '~/components/catalog/CarGrid.astro';
+import GameStores from '~/components/catalog/GameStores.astro';
 import JsonLd from '~/components/seo/JsonLd.astro';
 import BaseLayout from '~/layouts/BaseLayout.astro';
 import { getApp } from '~/data/apps';
@@ -133,6 +134,7 @@ const itemList = {
     <header>
       <h1>{s.make.title(make.name, count)}</h1>
       <p class="lead prose">{s.make.lead(make.name, count, make.yearMin, make.yearMax)}</p>
+      <GameStores locale={locale} />
       {
         records.length > 0 && (
           <dl class="records">

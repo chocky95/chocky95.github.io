@@ -4,6 +4,7 @@ import { Image } from 'astro:assets';
 import { render } from 'astro:content';
 
 import JsonLd from '~/components/seo/JsonLd.astro';
+import AppName from '~/components/AppName.astro';
 import BaseLayout from '~/layouts/BaseLayout.astro';
 import { getApp } from '~/data/apps';
 import { appDiagrams, appHeroImage } from '~/data/appAssets';
@@ -197,7 +198,7 @@ const noindex = d.translationStatus === 'raw-mt';
     {
       app && (
         <aside class="app-cta">
-          <h2>{app.name}</h2>
+          <h2><AppName slug={app.slug} name={app.name} size={36} /></h2>
           <p>
             <a href={href(locale, `apps/${app.slug}`)}>{app.name}</a>
           </p>

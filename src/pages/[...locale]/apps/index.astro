@@ -3,6 +3,7 @@ import type { GetStaticPaths } from 'astro';
 import { render } from 'astro:content';
 
 import JsonLd from '~/components/seo/JsonLd.astro';
+import AppName from '~/components/AppName.astro';
 import BaseLayout from '~/layouts/BaseLayout.astro';
 import { appsForLocale } from '~/data/apps';
 import { pageContent, toHubView } from '~/data/content';
@@ -84,7 +85,7 @@ const breadcrumbs = [
           <li class="row" style={`--accent: ${app.accent}; --accent-text: ${app.accentText}`}>
             <a href={href(locale, `apps/${app.slug}`)}>
               <span class="family">{t(FAMILY_KEY[app.family])}</span>
-              <span class="name">{app.name}</span>
+              <span class="name"><AppName slug={app.slug} name={app.name} size={36} /></span>
               <span class="meta">
                 {app.status === 'coming-soon'
                   ? t('apps.comingSoon')

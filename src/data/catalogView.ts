@@ -1,5 +1,6 @@
 import {
   CARS,
+  UPCOMING_SEASON,
   carName,
   categoryName,
   countryName,
@@ -27,6 +28,12 @@ export function yearsLabel(locale: CatalogLocale, car: Car): string {
   if (car.yearEnd === null) return CATALOG_STRINGS[locale].car.since(car.yearStart);
   if (car.yearEnd === car.yearStart) return String(car.yearStart);
   return `${car.yearStart}–${car.yearEnd}`;
+}
+
+/** « Saison 1 », ou « Saison 2, bientôt disponible » tant qu'elle n'est pas sortie. */
+export function seasonLabel(locale: CatalogLocale, season: number): string {
+  const s = CATALOG_STRINGS[locale].season;
+  return season === UPCOMING_SEASON ? `${s.name(season)}, ${s.upcoming}` : s.name(season);
 }
 
 export const powerLabel = (locale: CatalogLocale, hp: number): string =>
@@ -156,8 +163,8 @@ const rivalsCache = new Map<string, readonly Car[]>();
  * Six voitures d'autres marques, de la même catégorie, les plus proches par
  * l'année de lancement puis par la puissance.
  *
- * Sans elles, une fiche ne lie que sa propre marque et le catalogue forme 119
- * silos : ces liens font passer d'une marque à l'autre, pour le lecteur comme
+ * Sans elles, une fiche ne lie que sa propre marque et le catalogue forme un
+ * silo par marque : ces liens font passer d'une marque à l'autre, pour le lecteur comme
  * pour le robot.
  */
 export function rivals(car: Car): readonly Car[] {
@@ -204,7 +211,7 @@ function truncate(text: string, max: number): string {
 /**
  * Meta description : les chiffres d'abord, puis le début de l'histoire.
  *
- * Propre à chaque voiture par construction : 1 300 descriptions identiques à
+ * Propre à chaque voiture par construction : 2 600 descriptions identiques à
  * un nom près seraient lues par Google comme une seule page répétée.
  */
 export function carDescription(locale: CatalogLocale, car: Car): string {

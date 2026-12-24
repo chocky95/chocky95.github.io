@@ -2,6 +2,7 @@
 import type { GetStaticPaths } from 'astro';
 
 import CarGrid from '~/components/catalog/CarGrid.astro';
+import GameStores from '~/components/catalog/GameStores.astro';
 import JsonLd from '~/components/seo/JsonLd.astro';
 import BaseLayout from '~/layouts/BaseLayout.astro';
 import { getApp } from '~/data/apps';
@@ -10,6 +11,7 @@ import {
   CATALOG_LOCALES,
   CATALOG_SEGMENT,
   CATALOG_UPDATED_ON,
+  LATEST_SEASON,
   MAKES,
   catalogIndexPath,
   catalogIndexPaths,
@@ -17,7 +19,7 @@ import {
   type CatalogLocale,
 } from '~/data/catalog';
 import { CATALOG_STRINGS, REMOVAL_EMAIL } from '~/data/catalogStrings';
-import { formatCount } from '~/data/catalogView';
+import { formatCount, seasonLabel } from '~/data/catalogView';
 import { DEFAULT_LOCALE } from '~/i18n/locales';
 import { absolute, href, requireSite } from '~/i18n/routes';
 import { useTranslations } from '~/i18n/t';
@@ -60,6 +62,11 @@ const iconic = CARS.filter((car) => car.iconic)
   .sort((a, b) => b.popularity - a.popularity || a.id.localeCompare(b.id))
   .slice(0, 24);
 
+/** Les voitures les plus connues de la dernière saison. */
+const newest = CARS.filter((car) => car.season === LATEST_SEASON)
+  .sort((a, b) => b.popularity - a.popularity || a.id.localeCompare(b.id))
+  .slice(0, 24);
+
 const breadcrumbs = [
   { name: t('nav.home'), url: absolute(locale, '') },
   { name: s.navLabel, url: canonical },
@@ -95,10 +102,17 @@ const breadcrumbs = [
     <header>
       <h1>{s.index.h1(total)}</h1>
       <p class="lead prose">{s.index.lead(total, MAKES.length, yearMin, yearMax)}</p>
-      <p class="prose game">
-        <a href={href(locale, 'apps/garage-master-tcg')}>Garage Master TCG</a>
-      </p>
+      <GameStores locale={locale} />
     </header>
+
+    {
+      LATEST_SEASON > 1 && (
+        <section>
+          <h2>{s.season.newHeading(seasonLabel(locale, LATEST_SEASON))}</h2>
+          <CarGrid locale={locale} cars={newest} />
+        </section>
+      )
+    }
 
     <section>
       <h2>{s.index.makesHeading}</h2>
@@ -142,9 +156,6 @@ const breadcrumbs = [
   .lead {
     margin-block-start: var(--space-3);
     font-size: var(--step-1);
-  }
-  .game {
-    margin-block-start: var(--space-2);
   }
   section {
     margin-block-start: var(--space-5);

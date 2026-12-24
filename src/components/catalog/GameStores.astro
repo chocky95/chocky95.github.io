@@ -1,0 +1,74 @@
+---
+import AppName from '~/components/AppName.astro';
+import { getApp } from '~/data/apps';
+import type { CatalogLocale } from '~/data/catalog';
+import { href } from '~/i18n/routes';
+import { useTranslations } from '~/i18n/t';
+
+/**
+ * Le jeu et ses deux boutiques : logo, nom, badges App Store et Google Play.
+ *
+ * Les badges sont ceux d'Apple et de Google, dans la langue de la page
+ * (`public/img/stores/`). Leurs chartes interdisent de les recolorer ou de les
+ * déformer : seule la hauteur se règle. Les liens viennent de `apps.ts`.
+ */
+interface Props {
+  locale: CatalogLocale;
+}
+
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const app = getApp('garage-master-tcg');
+---
+
+{
+  app && (
+    <div class="game-stores">
+      <a class="game-stores__app" href={href(locale, `apps/${app.slug}`)}>
+        <AppName slug={app.slug} name={app.name} size={48} />
+      </a>
+      {app.appStoreUrl && (
+        <a class="game-stores__badge" href={app.appStoreUrl} rel="noopener">
+          <img src={`/img/stores/app-store-${locale}.svg`} alt={`${app.name} – App Store`} height="44" />
+        </a>
+      )}
+      {app.playUrl && (
+        <a class="game-stores__badge" href={app.playUrl} rel="noopener">
+          <img
+            src={`/img/stores/google-play-${locale}.svg`}
+            alt={`${app.name} – ${t('cta.play')}`}
+            width="149"
+            height="44"
+          />
+        </a>
+      )}
+    </div>
+  )
+}
+
+<style>
+  .game-stores {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+    margin-block-start: var(--space-3);
+  }
+  .game-stores__app {
+    margin-inline-end: var(--space-2);
+    color: var(--text-100);
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .game-stores__app:hover {
+    text-decoration: underline;
+  }
+  .game-stores__badge {
+    display: block;
+    line-height: 0;
+  }
+  .game-stores__badge img {
+    block-size: 44px;
+    inline-size: auto;
+  }
+</style>

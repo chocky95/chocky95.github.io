@@ -3,6 +3,7 @@ import type { GetStaticPaths } from 'astro';
 import { getImage, Image } from 'astro:assets';
 
 import JsonLd from '~/components/seo/JsonLd.astro';
+import AppName from '~/components/AppName.astro';
 import BaseLayout from '~/layouts/BaseLayout.astro';
 import { getApp, type AppFacts } from '~/data/apps';
 import { pressImage } from '~/data/appAssets';
@@ -139,13 +140,13 @@ const ogImage = d.ogImage
     <nav aria-label={t('breadcrumb.label')} class="crumbs">
       <a href={href(locale, '')}>{t('nav.home')}</a>
       <span aria-hidden="true">›</span>
-      <a href={href(locale, appPath)}>{app.name}</a>
+      <a href={href(locale, appPath)}><AppName slug={app.slug} name={app.name} size={20} /></a>
       <span aria-hidden="true">›</span>
       <span aria-current="page">{d.navLabel}</span>
     </nav>
 
     <header>
-      <h1>{d.h1}</h1>
+      <h1><AppName slug={app.slug} name={d.h1} size={56} /></h1>
       {/* Le statut avant tout le reste : c'est la première question d'un
           journaliste, et la réponse change à la sortie. */}
       <p class="status">{d.status}</p>

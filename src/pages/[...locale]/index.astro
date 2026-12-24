@@ -3,6 +3,7 @@ import type { GetStaticPaths } from 'astro';
 import { render } from 'astro:content';
 
 import JsonLd from '~/components/seo/JsonLd.astro';
+import AppName from '~/components/AppName.astro';
 import BaseLayout from '~/layouts/BaseLayout.astro';
 import { appsForLocale } from '~/data/apps';
 import { pageContent, pressLink, toHomeView, toHubView } from '~/data/content';
@@ -130,7 +131,7 @@ const canonical = absolute(locale, '');
             */}
             <a class="main" href={href(locale, `apps/${app.slug}`)}>
               <span class="family">{t(FAMILY_KEY[app.family])}</span>
-              <span class="name">{app.name}</span>
+              <span class="name"><AppName slug={app.slug} name={app.name} size={36} /></span>
             </a>
             {/*
               Où c'est installable aujourd'hui, puis ce qui arrive — dans cet

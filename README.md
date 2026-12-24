@@ -126,7 +126,13 @@ où le jeu les rédige (`fr en de es it`) :
 `npm run catalog:sync` lit une version du catalogue dans le dépôt voisin
 `../tcg` et écrit `src/data/catalog/cars.json` et les photos de
 `public/img/cars/`, qui sont commités : le dépôt `tcg` n'existe pas dans
-GitHub Actions. Ne synchroniser qu'une version **en ligne en production**.
+GitHub Actions. Les saisons du jeu (`global` = Saison 1, puis `saison-N`) sont
+toutes publiées. Une saison mise en ligne ici avant sa sortie dans le jeu se
+déclare dans `UPCOMING_SEASON` (`src/data/catalog.ts`) ; à repasser à `null` le
+jour de la sortie, pour retirer « bientôt disponible » de ses fiches.
+
+Chaque page du catalogue porte le logo du jeu et les badges App Store et
+Google Play (`GameStores.astro`, visuels officiels dans `public/img/stores/`).
 
 Ce que le script laisse dehors, par décision du 16/11/2026 : la Formule 1, les
 séries `premium` et `gift`, et toute carte sans photo sous licence. Chaque

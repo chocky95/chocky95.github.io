@@ -12,8 +12,8 @@
  * `public/img/cars/`.
  *
  * ── Ce qui n'entre PAS sur le site ───────────────────────────────────────
- * Seule la série `global` est publiée. Restent dehors, par décision du
- * 2026-11-16 :
+ * Seules les saisons sont publiées : la série `global` (Saison 1) et les
+ * séries `saison-N`. Restent dehors, par décision du 2026-11-16 :
  *   - la série `formule-1` (livrées, sponsors et marque F1 de tiers) ;
  *   - les séries `premium` et `gift` (voitures de films ou de créateurs, et
  *     cartes que le jeu lui-même masque tant qu'on ne les possède pas) ;
@@ -23,8 +23,10 @@
  * synchronisation suivante, photo comprise.
  *
  * ── Attention à la version ───────────────────────────────────────────────
- * Le dépôt `tcg` contient des versions préparées à l'avance. Ne synchroniser
- * qu'une version EN LIGNE en production : le script ne sait pas le vérifier.
+ * Le dépôt `tcg` contient des versions préparées à l'avance, et le script ne
+ * sait pas vérifier laquelle est en ligne en production. Une saison publiée ici
+ * avant sa sortie dans le jeu se déclare dans `UPCOMING_SEASON`
+ * (`src/data/catalog.ts`), pour que ses fiches disent « bientôt disponible ».
  */
 
 import { existsSync } from 'node:fs';
@@ -44,6 +46,13 @@ const OUT_IMG = path.join(ROOT, 'public', 'img', 'cars');
 const LOCALES = ['fr', 'en', 'de', 'es', 'it'];
 
 const EXCLUDED_CATEGORIES = new Set(['formula']);
+
+/** Numéro de saison d'une série, ou `null` si elle n'en est pas une. */
+function seasonOf(seriesId) {
+  if (seriesId === 'global') return 1;
+  const match = /^saison-(\d+)$/.exec(seriesId ?? '');
+  return match ? Number(match[1]) : null;
+}
 
 const slugify = (value) =>
   value
@@ -106,7 +115,8 @@ const cars = [];
 const skipped = { series: 0, category: 0, image: 0 };
 
 for (const car of source.cars) {
-  if (car.seriesId !== 'global') {
+  const season = seasonOf(car.seriesId);
+  if (season === null) {
     skipped.series += 1;
     continue;
   }
@@ -146,6 +156,7 @@ for (const car of source.cars) {
     category: car.category,
     class: car.class,
     number: car.number,
+    season,
     popularity: car.popularity ?? 0,
     iconic: car.iconic === true,
     specs: car.specs,
@@ -200,7 +211,7 @@ const makes = new Set(cars.map((car) => car.makeSlug));
 console.log(`Catalogue v${source.version} (${path.basename(dir)})`);
 console.log(`  ${cars.length} voitures, ${makes.size} marques`);
 console.log(
-  `  écartées : ${skipped.series} hors série globale, ${skipped.category} par catégorie, ${skipped.image} sans photo sous licence`,
+  `  écartées : ${skipped.series} hors saison, ${skipped.category} par catégorie, ${skipped.image} sans photo sous licence`,
 );
 console.log(`  photos : ${copied} copiée(s), ${removed} retirée(s)`);
 console.log('\nReportez ces deux nombres dans CATALOG de scripts/audit-dist.mjs :');

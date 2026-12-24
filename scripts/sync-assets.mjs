@@ -66,6 +66,10 @@ const ICONS = [
     from: ['scangratuit', 'store_assets', 'icon_512.png'],
     to: ['scanfree', 'icon-512.png'],
   },
+  {
+    from: ['tcg', 'apps', 'mobile', 'branding', 'logo-play-512.png'],
+    to: ['garage-master-tcg', 'icon-512.png'],
+  },
 ];
 
 /**

@@ -1,7 +1,9 @@
 ---
 import type { GetStaticPaths } from 'astro';
 
+import AppName from '~/components/AppName.astro';
 import CarGrid from '~/components/catalog/CarGrid.astro';
+import GameStores from '~/components/catalog/GameStores.astro';
 import JsonLd from '~/components/seo/JsonLd.astro';
 import BaseLayout from '~/layouts/BaseLayout.astro';
 import { getApp } from '~/data/apps';
@@ -29,6 +31,7 @@ import {
   formatCount,
   rankRows,
   rivals,
+  seasonLabel,
   specRows,
   yearsLabel,
 } from '~/data/catalogView';
@@ -126,7 +129,8 @@ const photoNode = {
   ...(car.image.author
     ? { creator: { '@type': 'Person', name: car.image.author }, copyrightNotice: car.image.author }
     : {}),
-  ...(licenseHref ? { license: licenseHref } : {}),
+  // Sans texte de licence (domaine public), la page source décrit les droits.
+  license: licenseHref ?? car.image.sourceUrl,
   acquireLicensePage: car.image.sourceUrl,
 };
 
@@ -208,6 +212,8 @@ const breadcrumbs = [
 
     <header>
       <h1>{name} <span class="years">({years})</span></h1>
+      <p class="season">{seasonLabel(locale, car.season)}</p>
+      <GameStores locale={locale} />
     </header>
 
     <figure class="photo">
@@ -284,13 +290,11 @@ const breadcrumbs = [
     </section>
 
     <aside class="game">
-      <h2>{s.car.gameHeading}</h2>
+      <h2><AppName slug="garage-master-tcg" name={s.car.gameHeading} size={36} /></h2>
       <p class="prose">
-        {s.car.gameText(name, formatCount(locale, CARS.length), car.number, car.class, className(locale, car))}
+        {s.car.gameText(name, formatCount(locale, CARS.length), car.number, car.class, className(locale, car), seasonLabel(locale, car.season))}
       </p>
-      <p>
-        <a href={href(locale, 'apps/garage-master-tcg')}>Garage Master TCG</a>
-      </p>
+      <GameStores locale={locale} />
     </aside>
 
     {
@@ -338,6 +342,11 @@ const breadcrumbs = [
     color: var(--text-500);
     font-weight: 400;
     white-space: nowrap;
+  }
+  .season {
+    margin-block-start: var(--space-1);
+    color: var(--accent-text);
+    font-weight: 700;
   }
   .photo {
     margin: var(--space-4) 0 0;

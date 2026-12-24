@@ -10,7 +10,7 @@ import type { LocalePaths } from '~/i18n/routes';
  * illustrations sans licence) l'est dans ce script, pas ici.
  *
  * Le catalogue n'existe que dans les cinq langues où le jeu rédige ses fiches.
- * Aucune page n'est produite ailleurs : traduire 1 300 fiches à la machine
+ * Aucune page n'est produite ailleurs : traduire 2 600 fiches à la machine
  * serait exactement le contenu en série que Google sanctionne.
  */
 export const CATALOG_LOCALES = ['fr', 'en', 'de', 'es', 'it'] as const satisfies readonly Locale[];
@@ -59,6 +59,7 @@ export interface Car {
   readonly category: string;
   readonly class: string;
   readonly number: number;
+  readonly season: number;
   readonly popularity: number;
   readonly iconic: boolean;
   readonly specs: CarSpecs;
@@ -94,6 +95,18 @@ const data = snapshot as unknown as {
 };
 
 export const CARS: readonly Car[] = data.cars;
+
+/**
+ * La saison publiée sur le site avant sa sortie dans le jeu, ou `null`.
+ *
+ * La Saison 2 est en ligne ici depuis le 2026-12-24, une semaine avant le jeu,
+ * pour laisser à Google le temps de la découvrir. Le jour de la sortie, passer
+ * à `null` : la mention « bientôt disponible » disparaît de toutes ses fiches.
+ */
+export const UPCOMING_SEASON: number | null = 2;
+
+/** La saison la plus récente du catalogue. */
+export const LATEST_SEASON = Math.max(...CARS.map((car) => car.season));
 export const CATALOG_UPDATED_ON = new Date(data.generatedAt);
 
 const byMake = new Map<string, Car[]>();
