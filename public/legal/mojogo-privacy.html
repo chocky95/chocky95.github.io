@@ -1,12 +1,17 @@
 <!doctype html>
 <!--
   ==========================================================================
-  URL DÉCLARÉE DANS GOOGLE PLAY CONSOLE — NE PAS SUPPRIMER NI RENOMMER.
+  URL DÉCLARÉE DANS GOOGLE PLAY CONSOLE ET APP STORE CONNECT — NE PAS
+  SUPPRIMER NI RENOMMER.
 
   https://chocky.dev/legal/mojogo-privacy.html
-  Champ « Règles de confidentialité » de la fiche Play de com.chocky.mojogo.
-  Google revérifie périodiquement cette adresse : si elle renvoie un 404,
-  Play émet un avertissement de conformité et peut bloquer les mises à jour.
+  Champ « Règles de confidentialité » de la fiche Play de com.chocky.mojogo et
+  « Privacy Policy URL » de la fiche App Store. Les deux stores revérifient
+  périodiquement cette adresse : un 404 vaut un avertissement de conformité et
+  peut bloquer les mises à jour.
+
+  Cette page doit rester cohérente avec la section « Confidentialité de l'app »
+  d'App Store Connect et avec ios/Runner/PrivacyInfo.xcprivacy (dépôt Mojogo).
 
   scripts/audit-dist.mjs exige la présence de ce fichier dans dist/ : le
   déploiement échoue s'il disparaît. C'est volontaire.
@@ -91,7 +96,7 @@
 <header class="top">
   <p class="eyebrow">Mojogo — Chocky Dev</p>
   <h1>Politique de confidentialité</h1>
-  <p class="meta">Dernière mise à jour : 10 septembre 2026 &middot; <a href="https://chocky.dev/">chocky.dev</a></p>
+  <p class="meta">Dernière mise à jour : 25 décembre 2026 &middot; <a href="https://chocky.dev/">chocky.dev</a></p>
 </header>
 
 <nav class="toc">
@@ -110,14 +115,16 @@
 <h2>Français</h2>
 
 <p>Cette politique décrit les données personnelles traitées par l'application
-<strong>Mojogo</strong> (<code>com.chocky.mojogo</code>), éditée par
-<strong>Chocky Dev</strong>, et les droits dont vous disposez.</p>
+<strong>Mojogo</strong> (<code>com.chocky.mojogo</code>), disponible sur Google Play
+et sur l'App Store, éditée par <strong>Chocky Dev</strong>, et les droits dont vous
+disposez.</p>
 
 <div class="callout">
   <p><strong>Responsable du traitement :</strong> Chocky Dev &mdash;
   <a href="mailto:djchocky@gmail.com">djchocky@gmail.com</a></p>
-  <p><strong>Mojogo ne collecte ni votre position géographique, ni vos contacts, ni vos
-  photos, ni votre nom réel, ni vos coordonnées bancaires.</strong></p>
+  <p><strong>Mojogo ne collecte ni votre position GPS, ni vos contacts, ni vos photos,
+  ni vos coordonnées bancaires, et ne vous demande pas votre nom réel pour
+  jouer.</strong></p>
 </div>
 
 <h3>1. Le compte de jeu</h3>
@@ -128,9 +135,15 @@ n'avez à fournir ni adresse e-mail, ni mot de passe, ni aucune information
 d'identité.</p>
 
 <p>Vous pouvez ensuite, <strong>si vous le souhaitez</strong>, rattacher ce compte à
-votre compte Google depuis <em>Réglages &rsaquo; Sécuriser mon compte</em>, afin de
-retrouver votre progression en cas de changement d'appareil. Dans ce cas
-seulement, votre <strong>adresse e-mail</strong> Google est enregistrée.</p>
+votre compte Google ou, sur iPhone et iPad, à votre compte Apple depuis
+<em>Réglages &rsaquo; Sécuriser mon compte</em>, afin de retrouver votre progression
+en cas de changement d'appareil. Dans ce cas seulement, l'<strong>adresse
+e-mail</strong> fournie par Google ou Apple est enregistrée. Apple vous permet de la
+masquer : nous ne recevons alors qu'une adresse relais.</p>
+
+<p>Lors de ce rattachement, Google ou Apple peut aussi transmettre le nom du compte,
+et Google sa photo, au service de connexion (Firebase Authentication). Mojogo ne les
+copie pas dans votre profil de jeu : les autres joueurs voient votre pseudo.</p>
 
 <h3>2. Données traitées</h3>
 
@@ -156,8 +169,9 @@ seulement, votre <strong>adresse e-mail</strong> Google est enregistrée.</p>
       <td>Exécution du service</td>
     </tr>
     <tr>
-      <td>Adresse e-mail <em>(uniquement si compte Google rattaché)</em></td>
-      <td>Restaurer votre compte sur un autre appareil</td>
+      <td>Adresse e-mail <em>(uniquement si compte Google ou Apple rattaché)</em></td>
+      <td>Restaurer votre compte sur un autre appareil ; vous proposer votre pseudo
+      Papayoo, notre autre jeu, si vous y jouez avec la même adresse</td>
       <td>Consentement (rattachement volontaire)</td>
     </tr>
     <tr>
@@ -173,10 +187,22 @@ seulement, votre <strong>adresse e-mail</strong> Google est enregistrée.</p>
       <td>Exécution du service</td>
     </tr>
     <tr>
+      <td>Justificatifs d'achat : identifiant de transaction Google Play ou App Store,
+      produit, date</td>
+      <td>Valider et restaurer vos achats, lutter contre la fraude, comptabilité</td>
+      <td>Exécution du contrat / obligation légale</td>
+    </tr>
+    <tr>
       <td>Données de multijoueur : présence en ligne, salons rejoints, invitations,
       liste d'amis, messages de chat <strong>prédéfinis</strong></td>
       <td>Faire fonctionner les parties en ligne</td>
       <td>Exécution du service</td>
+    </tr>
+    <tr>
+      <td>Signalements et blocages : pseudo et identifiant des joueurs concernés,
+      motif, date</td>
+      <td>Modérer les pseudos et les comportements en ligne</td>
+      <td>Intérêt légitime</td>
     </tr>
     <tr>
       <td>Jeton de notification (Firebase Cloud Messaging)</td>
@@ -184,9 +210,15 @@ seulement, votre <strong>adresse e-mail</strong> Google est enregistrée.</p>
       <td>Consentement (autorisation de notification du système)</td>
     </tr>
     <tr>
-      <td>Identifiant publicitaire de l'appareil</td>
-      <td>Diffusion des annonces</td>
+      <td>Identifiant publicitaire de l'appareil (sur iPhone et iPad, l'IDFA,
+      <strong>uniquement si vous autorisez le suivi</strong>)</td>
+      <td>Diffusion et mesure des annonces</td>
       <td>Consentement (voir §5)</td>
+    </tr>
+    <tr>
+      <td>Adresse IP, et zone approximative que Google peut en déduire</td>
+      <td>Diffusion des annonces, mesure d'audience</td>
+      <td>Intérêt légitime / consentement selon votre choix (§5)</td>
     </tr>
     <tr>
       <td>Mesure d'audience : écrans consultés, parties lancées et terminées,
@@ -195,7 +227,15 @@ seulement, votre <strong>adresse e-mail</strong> Google est enregistrée.</p>
       <td>Intérêt légitime / consentement selon votre choix (§5)</td>
     </tr>
     <tr>
-      <td>Source d'installation (Google Play Install Referrer)</td>
+      <td>Rapports de plantage et d'erreur (Firebase Crashlytics) : trace de l'erreur,
+      modèle d'appareil et version du système, version et état de l'application,
+      identifiant d'installation</td>
+      <td>Repérer et corriger les bugs</td>
+      <td>Intérêt légitime</td>
+    </tr>
+    <tr>
+      <td>Identifiant du parrain, contenu dans le lien ou le QR code d'invitation (sur
+      Android, source d'installation Google Play Install Referrer)</td>
       <td>Attribuer une récompense de parrainage</td>
       <td>Intérêt légitime</td>
     </tr>
@@ -217,58 +257,90 @@ filtré à la création pour écarter les termes injurieux.</p>
 <h3>4. Ce que Mojogo ne fait pas</h3>
 
 <ul>
-  <li><strong>Aucune géolocalisation.</strong> Le pays affiché à côté de votre pseudo
-  est déduit de la langue configurée sur votre appareil, jamais du GPS, jamais de
-  votre adresse IP. L'application ne demande aucune autorisation de localisation.</li>
+  <li><strong>Aucune géolocalisation GPS.</strong> Le pays affiché à côté de votre
+  pseudo est déduit de la langue et de la région configurées sur votre appareil,
+  jamais du GPS, jamais de votre adresse IP. L'application ne demande aucune
+  autorisation de localisation. Google peut en revanche estimer une zone approximative
+  à partir de votre adresse IP, pour la publicité et la mesure d'audience.</li>
   <li><strong>Aucun accès à vos contacts, photos, fichiers ou microphone.</strong>
   L'appareil photo n'est utilisé que si vous scannez vous-même le QR code d'un ami :
-  l'image est analysée sur l'appareil et n'est ni conservée, ni transmise.</li>
+  l'image est analysée sur l'appareil et n'est ni conservée, ni transmise. Sur iPhone
+  et iPad, votre carte d'invitation n'est ajoutée à vos photos que si vous choisissez
+  « Enregistrer l'image ».</li>
   <li><strong>Aucune vente ni location de vos données</strong> à des tiers.</li>
   <li><strong>Aucun profilage publicitaire à partir de vos données de jeu.</strong></li>
-  <li><strong>Aucun outil de rapport de plantage</strong> n'est intégré.</li>
   <li><strong>Aucune coordonnée bancaire</strong> ne transite par Mojogo : les
-  paiements sont intégralement gérés par Google Play, qui ne nous communique jamais
-  votre moyen de paiement.</li>
+  paiements sont intégralement gérés par Google Play (Android) ou par l'App Store
+  (iPhone et iPad), qui ne nous communiquent jamais votre moyen de paiement.</li>
 </ul>
 
 <h3>5. Publicité et consentement</h3>
 
 <p>Mojogo affiche des annonces fournies par <strong>Google AdMob</strong> :
 bannières, interstitiels entre les manches, et vidéos récompensées que vous
-choisissez de regarder.</p>
+choisissez de regarder (ou qui donnent accès aux résultats d'une partie
+multijoueur).</p>
 
-<p>Au premier lancement, un formulaire de consentement Google (<em>User Messaging
-Platform</em>) vous demande si vous acceptez la publicité personnalisée. Votre
-choix est <strong>modifiable à tout moment</strong> depuis
-<em>Réglages &rsaquo; Confidentialité &rsaquo; Gérer le consentement</em>.</p>
+<p>Votre choix vous est demandé au premier lancement :</p>
+
+<ul>
+  <li><strong>Sur iPhone et iPad</strong>, le système vous demande d'abord
+  l'autorisation de suivi (<em>App Tracking Transparency</em>). Si vous refusez,
+  l'identifiant publicitaire n'est pas utilisé et les annonces demandées ne sont pas
+  personnalisées. Si vous acceptez, Google et ses partenaires publicitaires peuvent
+  l'utiliser pour vous proposer des annonces plus pertinentes et en mesurer
+  l'efficacité ; le formulaire de consentement Google s'affiche ensuite là où la loi
+  l'exige.</li>
+  <li><strong>Sur Android</strong>, un formulaire de consentement Google (<em>User
+  Messaging Platform</em>) vous demande si vous acceptez la publicité personnalisée,
+  là où la loi l'exige (notamment dans l'Espace économique européen, au Royaume-Uni et
+  en Suisse).</li>
+</ul>
+
+<p>Ce choix est <strong>modifiable à tout moment</strong> depuis
+<em>Réglages &rsaquo; Confidentialité &rsaquo; Gérer le consentement</em> et, sur
+iPhone et iPad, depuis <em>Réglages &rsaquo; Confidentialité &rsaquo; Suivi
+publicitaire</em> ou dans les réglages du système.</p>
 
 <p>Si vous achetez la suppression des publicités, aucune annonce n'est plus
 demandée ni chargée.</p>
 
 <h3>6. Destinataires</h3>
 
-<p>Mojogo s'appuie sur des services <strong>Google</strong>, qui agissent comme
-sous-traitants ou responsables conjoints selon le service :</p>
+<p>Mojogo s'appuie sur des services <strong>Google</strong> et, sur iPhone et iPad,
+<strong>Apple</strong>, qui agissent comme sous-traitants ou responsables conjoints
+selon le service :</p>
 
 <ul>
-  <li><strong>Firebase Authentication</strong> — compte anonyme et rattachement Google</li>
+  <li><strong>Firebase Authentication</strong> — compte anonyme et rattachement
+  Google ou Apple</li>
   <li><strong>Cloud Firestore</strong> et <strong>Realtime Database</strong> — profil,
   classements, amis, parties en ligne. Ces bases sont hébergées dans l'Union
   européenne (région <code>europe-west1</code>, Belgique).</li>
-  <li><strong>Cloud Functions</strong> — calcul des classements, validation des achats</li>
+  <li><strong>Cloud Functions</strong> — calcul des classements,
+  validation des achats, suppression de compte</li>
   <li><strong>Firebase Cloud Messaging</strong> — notifications</li>
   <li><strong>Firebase Analytics</strong> — mesure d'audience</li>
-  <li><strong>Google AdMob</strong> — publicité</li>
-  <li><strong>Google Play Billing</strong> — achats dans l'application</li>
+  <li><strong>Firebase Crashlytics</strong> — rapports de plantage et d'erreur</li>
+  <li><strong>Google AdMob</strong> — publicité, avec les partenaires publicitaires de
+  Google présentés dans le formulaire de consentement</li>
+  <li><strong>Google Play Billing</strong> (Android) et <strong>App Store</strong>
+  (iPhone et iPad) — achats dans l'application</li>
+  <li><strong>Connexion avec Apple</strong> (iPhone et iPad) — rattachement du compte,
+  si vous le choisissez</li>
 </ul>
 
-<p>Google peut traiter certaines de ces données en dehors de l'Union européenne, sur
-la base des clauses contractuelles types de la Commission européenne. Détails :
+<p>Google et Apple peuvent traiter certaines de ces données en dehors de l'Union
+européenne, sur la base notamment des clauses contractuelles types de la Commission
+européenne. Détails :
 <a href="https://firebase.google.com/support/privacy" rel="noopener">confidentialité
-Firebase</a> et <a href="https://policies.google.com/privacy" rel="noopener">règles de
-confidentialité Google</a>.</p>
+Firebase</a>, <a href="https://policies.google.com/privacy" rel="noopener">règles de
+confidentialité Google</a> et
+<a href="https://www.apple.com/legal/privacy/" rel="noopener">engagement de
+confidentialité Apple</a>.</p>
 
-<p>Aucune autre entreprise ne reçoit vos données.</p>
+<p>En dehors de ces services et de ces partenaires publicitaires, aucune autre
+entreprise ne reçoit vos données.</p>
 
 <h3>7. Sécurité</h3>
 
@@ -280,7 +352,8 @@ confidentialité Google</a>.</p>
   <li>La sauvegarde automatique Android est <strong>désactivée</strong> pour
   l'application, afin que vos données de jeu ne soient pas recopiées ailleurs.</li>
   <li>L'accès aux bases est restreint par des règles de sécurité serveur : un joueur
-  ne peut lire ni modifier le profil d'un autre.</li>
+  ne peut pas modifier le profil d'un autre.</li>
+  <li>Les achats sont vérifiés côté serveur auprès de Google Play ou d'Apple.</li>
 </ul>
 
 <h3>8. Durée de conservation</h3>
@@ -288,7 +361,20 @@ confidentialité Google</a>.</p>
 <p>Vos données sont conservées <strong>aussi longtemps que votre compte existe</strong>.
 Les salons de jeu et leurs messages prédéfinis sont supprimés automatiquement peu
 après la fin de la partie. Les comptes inactifs et sans progression sont purgés
-périodiquement.</p>
+périodiquement. Les rapports de plantage sont conservés <strong>90 jours</strong> par
+Google.</p>
+
+<p>Après la suppression de votre compte, seuls subsistent :</p>
+
+<ul>
+  <li>les justificatifs d'achat, sans votre pseudo (<strong>10 ans</strong>, obligation
+  comptable) ;</li>
+  <li>le palmarès des classements déjà clos, les journaux techniques des parties en
+  ligne déjà jouées et les signalements vous concernant, qui peuvent encore mentionner
+  votre pseudo. Vous pouvez en demander l'anonymisation (§9) ;</li>
+  <li>des statistiques globales et une trace de la suppression (date, type de compte),
+  sans pseudo, sans e-mail et sans identifiant en clair.</li>
+</ul>
 
 <h3>9. Vos droits</h3>
 
@@ -298,9 +384,11 @@ de limitation et d'opposition. Pour l'exercer, écrivez à
 Mojogo. Réponse sous <strong>30 jours</strong>.</p>
 
 <div class="callout">
-  <p><strong>Supprimer votre compte et vos données :</strong> la procédure est
-  détaillée sur la page
-  <a href="/legal/mojogo-delete-account.html">Suppression du compte Mojogo</a>.</p>
+  <p><strong>Supprimer votre compte et vos données :</strong> directement dans
+  l'application, <em>Réglages &rsaquo; Confidentialité &rsaquo; Supprimer mon
+  compte</em>. La procédure complète, y compris sans l'application, est détaillée sur la
+  page <a href="/legal/mojogo-delete-account.html">Suppression du compte
+  Mojogo</a>.</p>
 </div>
 
 <p>Vous pouvez également introduire une réclamation auprès de l'autorité de
@@ -310,9 +398,9 @@ protection des données de votre pays &mdash; en France, la
 <h3>10. Enfants</h3>
 
 <p>Mojogo n'est pas destiné aux enfants de moins de <strong>13 ans</strong> et n'est
-pas conçu pour un public familial au sens du programme Google Play « Conçu pour les
-familles ». Le jeu comporte de la publicité, des achats intégrés, des classements
-publics et un chat à messages prédéfinis.</p>
+pas conçu pour un public familial au sens des programmes « Conçu pour les familles »
+(Google Play) ou « Kids » (App Store). Le jeu comporte de la publicité, des achats
+intégrés, des classements publics et un chat à messages prédéfinis.</p>
 
 <h3>11. Modifications</h3>
 
@@ -330,14 +418,15 @@ l'application.</p>
 <h2>English</h2>
 
 <p>This policy describes the personal data processed by the <strong>Mojogo</strong>
-application (<code>com.chocky.mojogo</code>), published by <strong>Chocky Dev</strong>,
-and the rights available to you. The French version above is the reference text.</p>
+application (<code>com.chocky.mojogo</code>), available on Google Play and the App
+Store, published by <strong>Chocky Dev</strong>, and the rights available to you. The
+French version above is the reference text.</p>
 
 <div class="callout">
   <p><strong>Data controller:</strong> Chocky Dev &mdash;
   <a href="mailto:djchocky@gmail.com">djchocky@gmail.com</a></p>
-  <p><strong>Mojogo does not collect your location, your contacts, your photos, your
-  real name, or your payment details.</strong></p>
+  <p><strong>Mojogo does not collect your GPS location, your contacts, your photos or
+  your payment details, and does not ask for your real name to play.</strong></p>
 </div>
 
 <h3>1. The game account</h3>
@@ -347,8 +436,14 @@ creates an <strong>anonymous account</strong> (Firebase Authentication). No emai
 address, no password and no identity information is required.</p>
 
 <p>You may then <strong>optionally</strong> link that account to your Google account
-from <em>Settings &rsaquo; Secure my account</em>, so your progress survives a change
-of device. Only in that case is your Google <strong>email address</strong> stored.</p>
+or, on iPhone and iPad, to your Apple account from <em>Settings &rsaquo; Secure my
+account</em>, so your progress survives a change of device. Only in that case is the
+<strong>email address</strong> provided by Google or Apple stored. Apple lets you hide
+it: we then only receive a relay address.</p>
+
+<p>When you link an account, Google or Apple may also pass the account name, and Google
+its photo, to the sign-in service (Firebase Authentication). Mojogo does not copy them
+into your game profile: other players see your nickname.</p>
 
 <h3>2. Data processed</h3>
 
@@ -374,8 +469,9 @@ of device. Only in that case is your Google <strong>email address</strong> store
       <td>Performance of the service</td>
     </tr>
     <tr>
-      <td>Email address <em>(only if a Google account is linked)</em></td>
-      <td>Restore your account on another device</td>
+      <td>Email address <em>(only if a Google or Apple account is linked)</em></td>
+      <td>Restore your account on another device; suggest your nickname from Papayoo,
+      our other game, if you play it with the same address</td>
       <td>Consent (voluntary linking)</td>
     </tr>
     <tr>
@@ -391,10 +487,22 @@ of device. Only in that case is your Google <strong>email address</strong> store
       <td>Performance of the service</td>
     </tr>
     <tr>
+      <td>Purchase records: Google Play or App Store transaction identifier, product,
+      date</td>
+      <td>Validate and restore your purchases, prevent fraud, accounting</td>
+      <td>Performance of the contract / legal obligation</td>
+    </tr>
+    <tr>
       <td>Multiplayer data: online presence, rooms joined, invitations, friend list,
       <strong>predefined</strong> chat messages</td>
       <td>Run online games</td>
       <td>Performance of the service</td>
+    </tr>
+    <tr>
+      <td>Reports and blocks: nickname and identifier of the players involved, reason,
+      date</td>
+      <td>Moderate nicknames and online behaviour</td>
+      <td>Legitimate interest</td>
     </tr>
     <tr>
       <td>Notification token (Firebase Cloud Messaging)</td>
@@ -402,9 +510,15 @@ of device. Only in that case is your Google <strong>email address</strong> store
       <td>Consent (system notification permission)</td>
     </tr>
     <tr>
-      <td>Device advertising identifier</td>
-      <td>Serving ads</td>
+      <td>Device advertising identifier (on iPhone and iPad, the IDFA, <strong>only if
+      you allow tracking</strong>)</td>
+      <td>Serving and measuring ads</td>
       <td>Consent (see §5)</td>
+    </tr>
+    <tr>
+      <td>IP address, and the approximate area Google may derive from it</td>
+      <td>Serving ads, analytics</td>
+      <td>Legitimate interest / consent depending on your choice (§5)</td>
     </tr>
     <tr>
       <td>Analytics: screens viewed, games started and finished, app version,
@@ -413,7 +527,14 @@ of device. Only in that case is your Google <strong>email address</strong> store
       <td>Legitimate interest / consent depending on your choice (§5)</td>
     </tr>
     <tr>
-      <td>Install source (Google Play Install Referrer)</td>
+      <td>Crash and error reports (Firebase Crashlytics): error trace, device model and
+      system version, app version and state, installation identifier</td>
+      <td>Find and fix bugs</td>
+      <td>Legitimate interest</td>
+    </tr>
+    <tr>
+      <td>Referrer identifier, contained in the invitation link or QR code (on Android,
+      Google Play Install Referrer install source)</td>
       <td>Grant a referral reward</td>
       <td>Legitimate interest</td>
     </tr>
@@ -435,55 +556,83 @@ reject offensive terms.</p>
 <h3>4. What Mojogo does not do</h3>
 
 <ul>
-  <li><strong>No geolocation.</strong> The country shown next to your nickname is
-  derived from your device's language setting &mdash; never from GPS, never from your
-  IP address. The app requests no location permission.</li>
+  <li><strong>No GPS geolocation.</strong> The country shown next to your nickname is
+  derived from your device's language and region settings &mdash; never from GPS, never
+  from your IP address. The app requests no location permission. Google may however
+  estimate an approximate area from your IP address, for advertising and
+  analytics.</li>
   <li><strong>No access to your contacts, photos, files or microphone.</strong> The
   camera is used only if you choose to scan a friend's QR code: the image is analysed
-  on the device and is neither stored nor transmitted.</li>
+  on the device and is neither stored nor transmitted. On iPhone and iPad, your
+  invitation card is added to your photos only if you choose "Save Image".</li>
   <li><strong>No sale or rental of your data</strong> to third parties.</li>
   <li><strong>No advertising profiling based on your game data.</strong></li>
-  <li><strong>No crash-reporting SDK</strong> is embedded.</li>
   <li><strong>No payment details</strong> pass through Mojogo: payments are handled
-  entirely by Google Play, which never discloses your payment method to us.</li>
+  entirely by Google Play (Android) or the App Store (iPhone and iPad), which never
+  disclose your payment method to us.</li>
 </ul>
 
 <h3>5. Advertising and consent</h3>
 
 <p>Mojogo shows ads served by <strong>Google AdMob</strong>: banners, interstitials
-between rounds, and rewarded videos that you choose to watch.</p>
+between rounds, and rewarded videos that you choose to watch (or that unlock the
+results of a multiplayer game).</p>
 
-<p>On first launch, a Google consent form (<em>User Messaging Platform</em>) asks
-whether you accept personalised advertising. Your choice can be
-<strong>changed at any time</strong> from
-<em>Settings &rsaquo; Privacy &rsaquo; Manage consent</em>.</p>
+<p>You are asked for your choice on first launch:</p>
+
+<ul>
+  <li><strong>On iPhone and iPad</strong>, the system first asks for tracking permission
+  (<em>App Tracking Transparency</em>). If you decline, the advertising identifier is
+  not used and the ads requested are not personalised. If you accept, Google and its
+  advertising partners may use it to show you more relevant ads and measure how they
+  perform; Google's consent form then follows where the law requires it.</li>
+  <li><strong>On Android</strong>, a Google consent form (<em>User Messaging
+  Platform</em>) asks whether you accept personalised advertising, where the law
+  requires it (notably in the European Economic Area, the United Kingdom and
+  Switzerland).</li>
+</ul>
+
+<p>This choice can be <strong>changed at any time</strong> from
+<em>Settings &rsaquo; Privacy &rsaquo; Manage consent</em> and, on iPhone and iPad,
+from <em>Settings &rsaquo; Privacy &rsaquo; Ad tracking</em> or in the system
+settings.</p>
 
 <p>If you purchase ad removal, no ad is requested or loaded any more.</p>
 
 <h3>6. Recipients</h3>
 
-<p>Mojogo relies on <strong>Google</strong> services, acting as processors or joint
-controllers depending on the service:</p>
+<p>Mojogo relies on <strong>Google</strong> services and, on iPhone and iPad,
+<strong>Apple</strong> services, acting as processors or joint controllers depending on
+the service:</p>
 
 <ul>
-  <li><strong>Firebase Authentication</strong> — anonymous account and Google linking</li>
+  <li><strong>Firebase Authentication</strong> — anonymous account and Google or
+  Apple linking</li>
   <li><strong>Cloud Firestore</strong> and <strong>Realtime Database</strong> —
   profile, leaderboards, friends, online games. These databases are hosted in the
   European Union (<code>europe-west1</code> region, Belgium).</li>
-  <li><strong>Cloud Functions</strong> — leaderboard computation, purchase validation</li>
+  <li><strong>Cloud Functions</strong> — leaderboard computation,
+  purchase validation, account deletion</li>
   <li><strong>Firebase Cloud Messaging</strong> — notifications</li>
   <li><strong>Firebase Analytics</strong> — analytics</li>
-  <li><strong>Google AdMob</strong> — advertising</li>
-  <li><strong>Google Play Billing</strong> — in-app purchases</li>
+  <li><strong>Firebase Crashlytics</strong> — crash and error reports</li>
+  <li><strong>Google AdMob</strong> — advertising, with the Google advertising partners
+  presented in the consent form</li>
+  <li><strong>Google Play Billing</strong> (Android) and <strong>App Store</strong>
+  (iPhone and iPad) — in-app purchases</li>
+  <li><strong>Sign in with Apple</strong> (iPhone and iPad) — account linking, if you
+  choose it</li>
 </ul>
 
-<p>Google may process some of this data outside the European Union, on the basis of
-the European Commission's standard contractual clauses. See
+<p>Google and Apple may process some of this data outside the European Union, notably on
+the basis of the European Commission's standard contractual clauses. See
 <a href="https://firebase.google.com/support/privacy" rel="noopener">Firebase
-privacy</a> and <a href="https://policies.google.com/privacy" rel="noopener">Google's
-privacy policy</a>.</p>
+privacy</a>, <a href="https://policies.google.com/privacy" rel="noopener">Google's
+privacy policy</a> and <a href="https://www.apple.com/legal/privacy/"
+rel="noopener">Apple's privacy policy</a>.</p>
 
-<p>No other company receives your data.</p>
+<p>Apart from these services and these advertising partners, no other company receives
+your data.</p>
 
 <h3>7. Security</h3>
 
@@ -494,15 +643,29 @@ privacy policy</a>.</p>
   KeyStore, iOS Keychain).</li>
   <li>Android automatic backup is <strong>disabled</strong> for the app, so your game
   data is not copied elsewhere.</li>
-  <li>Database access is restricted by server-side security rules: one player can
-  neither read nor modify another player's profile.</li>
+  <li>Database access is restricted by server-side security rules: one player cannot
+  modify another player's profile.</li>
+  <li>Purchases are verified server-side with Google Play or Apple.</li>
 </ul>
 
 <h3>8. Retention</h3>
 
 <p>Your data is kept <strong>for as long as your account exists</strong>. Game rooms
 and their predefined messages are deleted automatically shortly after a game ends.
-Inactive accounts with no progress are purged periodically.</p>
+Inactive accounts with no progress are purged periodically. Crash reports are kept for
+<strong>90 days</strong> by Google.</p>
+
+<p>After your account is deleted, only the following remain:</p>
+
+<ul>
+  <li>purchase records, without your nickname (<strong>10 years</strong>, accounting
+  obligation);</li>
+  <li>the hall of fame of closed leaderboards, the technical logs of online games
+  already played and reports about you, which may still mention your nickname. You can
+  ask for them to be anonymised (§9);</li>
+  <li>overall statistics and a record of the deletion (date, account type), with no
+  nickname, no email and no readable identifier.</li>
+</ul>
 
 <h3>9. Your rights</h3>
 
@@ -512,7 +675,9 @@ objection. To exercise it, write to
 nickname. We answer within <strong>30 days</strong>.</p>
 
 <div class="callout">
-  <p><strong>Deleting your account and data:</strong> the procedure is set out on the
+  <p><strong>Deleting your account and data:</strong> directly in the app,
+  <em>Settings &rsaquo; Privacy &rsaquo; Delete my account</em>. The full procedure,
+  including without the app, is set out on the
   <a href="/legal/mojogo-delete-account.html">Mojogo account deletion</a> page.</p>
 </div>
 
@@ -522,9 +687,9 @@ nickname. We answer within <strong>30 days</strong>.</p>
 <h3>10. Children</h3>
 
 <p>Mojogo is not intended for children under <strong>13</strong> and is not designed
-for a family audience within the meaning of Google Play's "Designed for Families"
-programme. The game contains advertising, in-app purchases, public leaderboards and a
-predefined-message chat.</p>
+for a family audience within the meaning of Google Play's "Designed for Families" or
+the App Store's "Kids" programmes. The game contains advertising, in-app purchases,
+public leaderboards and a predefined-message chat.</p>
 
 <h3>11. Changes</h3>
 
